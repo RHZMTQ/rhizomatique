@@ -33,12 +33,12 @@
   <h1>Wie die Muster entstehen</h1>
   <p class="lead">Der Hintergrund dieser Seite ist kein Video und keine Zufallsanimation, sondern ein zellulärer Automat auf einem sechseckigen Raster: eine feste Regel entscheidet Generation für Generation, welche Zelle als Nächstes lebt. Je nach Regel sieht das langfristige Verhalten sehr unterschiedlich aus – und lässt sich in wenige Klassen einteilen.</p>
 
-  <p>Das ist nicht neu erfunden: Stephen Wolfram hat in seinem <a href="https://www.wolframscience.com/nks/" target="_blank" rel="noopener">„A New Kind of Science"-Projekt</a> gezeigt, dass sich das Langzeitverhalten zellulärer Automaten grob in wenige Klassen einteilen lässt – von starr/periodisch bis chaotisch. Für das hexagonale Raster hier (Code: <code>src/analysis/ruleClassifier.py</code>) gilt dieselbe Grundidee, mit vier Klassen:</p>
+  <p>Das ist nicht neu erfunden: Stephen Wolfram hat in seinem <a href="https://www.wolframscience.com/nks/" target="_blank" rel="noopener">„A New Kind of Science"-Projekt</a> gezeigt, dass sich das Langzeitverhalten zellulärer Automaten grob in wenige Klassen einteilen lässt – von starr/periodisch bis chaotisch. Für das hexagonale Raster hier gilt dieselbe Grundidee, mit vier Klassen:</p>
 
   <p><strong>Ausgestorben</strong> – die Population stirbt komplett aus. <strong>Periodisch</strong> – der Automat läuft irgendwann exakt im Kreis, derselbe Zustand kehrt wieder. <strong>Explosiv</strong> – die Zellen füllen praktisch das ganze Raster. <strong>Chaotisch</strong> – keins von beidem tritt ein, das Muster bleibt unvorhersehbar in Bewegung. Gemessen, nicht geschätzt: jede Regel läuft dafür tatsächlich durch, bis eine der vier Bedingungen zutrifft.</p>
 
   <h2>Zwei gemessene Beispiele</h2>
-  <p style="font-size:14px;color:var(--dim)">Beide laufen hier live, mit derselben Startzelle (Rastermitte) und Rastergröße, mit der <code>ruleClassifier.py</code> sie tatsächlich klassifiziert hat – kein nachgestelltes Beispiel.</p>
+  <p style="font-size:14px;color:var(--dim)">Beide laufen hier live, mit derselben Startzelle (Rastermitte) und Rastergröße, mit der ein Klassifizierer sie tatsächlich eingeordnet hat – kein nachgestelltes Beispiel.</p>
   <div class="demos">
     <div class="demo">
       <canvas id="c-periodic"></canvas>
@@ -62,7 +62,7 @@
   'use strict';
   // Kleine, eigenstaendige Vorfuehrung - nicht der Seiten-Hintergrund
   // (rhz-bg.js): dieselbe Rastergroesse (30x30) und dieselbe einzelne
-  // Startzelle in der Mitte, mit der src/analysis/ruleClassifier.py diese
+  // Startzelle in der Mitte, mit der der Klassifizierer diese
   // beiden Regeln tatsaechlich klassifiziert hat (siehe RENDERLOG/Commit
   // fuer die Suche). Einfache Sechseck-Fuellung statt der Kachelbilder.
   const GX = 30, GY = 30;

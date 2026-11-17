@@ -33,12 +33,12 @@
   <h1>How the patterns emerge</h1>
   <p class="lead">The background of this site isn't a video or random animation - it's a cellular automaton on a hexagonal grid: a fixed rule decides, generation by generation, which cell lives next. Depending on the rule, the long-run behaviour looks very different - and falls into a small number of classes.</p>
 
-  <p>None of this is new: Stephen Wolfram showed in his <a href="https://www.wolframscience.com/nks/" target="_blank" rel="noopener">"A New Kind of Science" project</a> that the long-term behaviour of cellular automata can be sorted, roughly, into a handful of classes - from rigid/periodic to chaotic. For the hexagonal grid here (code: <code>src/analysis/ruleClassifier.py</code>) the same idea applies, with four classes:</p>
+  <p>None of this is new: Stephen Wolfram showed in his <a href="https://www.wolframscience.com/nks/" target="_blank" rel="noopener">"A New Kind of Science" project</a> that the long-term behaviour of cellular automata can be sorted, roughly, into a handful of classes - from rigid/periodic to chaotic. For the hexagonal grid here the same idea applies, with four classes:</p>
 
   <p><strong>Extinct</strong> - the population dies out completely. <strong>Periodic</strong> - the automaton eventually loops exactly, the same state recurs. <strong>Explosive</strong> - the cells fill practically the whole grid. <strong>Chaotic</strong> - neither happens, the pattern keeps moving unpredictably. Measured, not guessed: each rule is actually run until one of the four conditions is met.</p>
 
   <h2>Two measured examples</h2>
-  <p style="font-size:14px;color:var(--dim)">Both run live here, with the same starting cell (grid centre) and grid size that <code>ruleClassifier.py</code> actually used to classify them - not a re-staged example.</p>
+  <p style="font-size:14px;color:var(--dim)">Both run live here, with the same starting cell (grid centre) and grid size that a classifier actually used to classify them - not a re-staged example.</p>
   <div class="demos">
     <div class="demo">
       <canvas id="c-periodic"></canvas>
@@ -62,7 +62,7 @@
   'use strict';
   // Small, self-contained demo - not the page background (rhz-bg.js): same
   // grid size (30x30) and same single centre seed that
-  // src/analysis/ruleClassifier.py actually used to classify these two
+  // the classifier actually used to classify these two
   // rules. Plain hexagon fill instead of the tile images.
   const GX = 30, GY = 30;
   const CENTER_SEED = [[GX >> 1, GY >> 1, 0]];

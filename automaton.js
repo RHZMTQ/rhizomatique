@@ -243,8 +243,56 @@ class ChoreoAutomaton {
   }
 }
 
+// --- Farbquelle (exakt wie src/audio/colorSource.py, nur Ganzzahlen) ---
+// Farbe aus dem Wachstum statt aus dem Muster; Profilfeld layer.color_source,
+// optional je Span span.color_source (geht vor).
+function csPhase(k, period, cyclic) {
+  if (cyclic) return [((k % period) + period) % period, period];
+  const m = ((k % (2 * period)) + 2 * period) % (2 * period);
+  return [m <= period ? m : 2 * period - m, period];
+}
+function csPal(stops, num, den) {
+  const n = stops.length, pos = Math.floor(num * (n - 1) * 256 / den), i = pos >> 8, f = pos & 255;
+  const a = stops[Math.min(i, n - 1)], b = stops[Math.min(i + 1, n - 1)];
+  return [0, 1, 2].map(c => a[c] + Math.floor((b[c] - a[c]) * f / 256));
+}
+function csMix(a, b, w16) { return [0, 1, 2].map(c => a[c] + Math.floor((b[c] - a[c]) * w16 / 16)); }
+function csHexdist(x, y, cx, cy) {
+  const i = 2 * x + (y % 2), i0 = 2 * cx + (cy % 2);
+  const di = i - i0, dj = ((y - i) - (cy - i0)) / 2;
+  if ((di >= 0) === (dj >= 0) || di === 0 || dj === 0) return Math.abs(di) + Math.abs(dj);
+  return Math.max(Math.abs(di), Math.abs(dj));
+}
+function csCellColor(cs, k, x, y, cx, cy, pattern, prevColor, neighborColors) {
+  const st = cs.stops, per = cs.period, cyc = !!cs.cyclic, off = cs.offset || 0;
+  switch (cs.mode) {
+    case "geburt": return prevColor || csPal(st, ...csPhase(k + off, per, cyc));
+    case "alter": {
+      if (!prevColor) return csPal(st, ...csPhase(off, per, cyc));
+      const end = cyc ? csPal(st, ...csPhase(off + Math.floor(per / 2), per, cyc)) : csPal(st, 1, 1);
+      return csMix(prevColor, end, 3);
+    }
+    case "abstand": return csPal(st, ...csPhase(csHexdist(x, y, cx, cy) + off, per, cyc));
+    case "nachbarn": return csPal(st, Math.max(0, pattern.reduce((a, b) => a + b, 0) - 1), 5);
+    case "vererbung": {
+      if (prevColor) return prevColor;
+      const target = csPal(st, ...csPhase(k + off, per, cyc));
+      if (!neighborColors.length) return target;
+      const m = neighborColors.length;
+      const mean = [0, 1, 2].map(i => Math.floor(neighborColors.reduce((a, c) => a + c[i], 0) / m));
+      return [0, 1, 2].map(i => Math.floor((mean[i] * 13 + target[i] * 3) / 16));
+    }
+    case "drift": return csPal(st, ...csPhase(k + csHexdist(x, y, cx, cy) + off, per, cyc));
+  }
+  throw new Error("unbekannte Farbquelle " + cs.mode);
+}
+
 class HexAutomaton {
-  constructor(startPoints, ruleSet, color, orientation, maxX, maxY) {
+  constructor(startPoints, ruleSet, color, orientation, maxX, maxY, colorSource = null) {
+    // colorSource: Farbe aus dem Wachstum (siehe csCellColor); null = aus dem Muster.
+    // steps zaehlt die Schritte im Span und laeuft ueber Gitterwechsel (remap) weiter.
+    this.colorSource = colorSource;
+    this.steps = 0;
     this.MAX_X = maxX;
     this.MAX_Y = maxY;
     this.ruleSet = ruleSet;
@@ -260,10 +308,15 @@ class HexAutomaton {
     // vorherigen Segment behalten damit ihre alte Farbe und sterben nach und
     // nach aus - genau wie auf der Python-Seite, wo die Point-Objekte mit
     // ihrer Farbe weitergereicht werden.
+    // Mit Farbquelle: Startzellen ohne eigene Farbe beginnen mit der
+    // Anfangsfarbe der Skala (wie gameOfRz in Python).
+    const startColor = colorSource
+      ? csPal(colorSource.stops, ...csPhase(colorSource.offset || 0, colorSource.period, !!colorSource.cyclic))
+      : null;
     for (const [x, y, pointOrientation, pointColor] of startPoints) {
       if (x >= 0 && x < maxX && y >= 0 && y < maxY) {
         this.points[x][y] = {
-          color: pointColor ?? color,
+          color: pointColor ?? startColor ?? color,
           orientation: pointOrientation ?? orientation,
         };
       }
@@ -285,12 +338,30 @@ class HexAutomaton {
     };
 
     const newPoints = Array.from({ length: this.MAX_X }, () => new Array(this.MAX_Y).fill(0));
+    const cs = this.colorSource;
+    this.steps++;
+    // Mitte fuer abstand/drift: optional colorSource.center, sonst die Gittermitte (wie Python).
+    const [cx, cy] = (cs && cs.center) || [Math.floor((this.MAX_X - 2) / 2), Math.floor((this.MAX_Y - 2) / 2)];
     for (let x = 0; x < this.MAX_X; x++) {
       for (let y = 0; y < this.MAX_Y; y++) {
         const bits = neighborsAt(x, y);
         for (let ruleIndex = 0; ruleIndex < this.ruleSet.length; ruleIndex++) {
           if (arraysEqual(this.ruleSet[ruleIndex], bits)) {
-            newPoints[x][y] = { color: this.colorPalet[ruleIndex], orientation: this.orientation };
+            let color = this.colorPalet[ruleIndex];
+            if (cs) {
+              const prev = this.points[x][y];
+              const nbColors = [];
+              if (cs.mode === "vererbung" && prev === 0) {
+                const offsets = y % 2 ? NEIGHBORS_ODD : NEIGHBORS_EVEN;
+                for (const [dx, dy] of offsets) {
+                  const q = this.points[mod(x + dx, offsetsX)][mod(y + dy, offsetsY)];
+                  if (q !== 0) nbColors.push(q.color);
+                }
+              }
+              color = csCellColor(cs, this.steps, x, y, cx, cy, this.ruleSet[ruleIndex],
+                                  prev !== 0 ? prev.color : null, nbColors);
+            }
+            newPoints[x][y] = { color, orientation: this.orientation };
             break;
           }
         }
@@ -474,7 +545,8 @@ function stepProfile(profile, t, state) {
         const [gx0, gy0] = gridAtEpoch(profile.grid_x, profile.grid_y, switches, e0);
         st.automaton = span.choreography
           ? new ChoreoAutomaton(span.choreography, span.color, profile.grid_x, profile.grid_y, switches)
-          : new HexAutomaton(seedPoints, span.ruleSet, span.color, span.orientation ?? 0, gx0, gy0);
+          : new HexAutomaton(seedPoints, span.ruleSet, span.color, span.orientation ?? 0, gx0, gy0,
+                             span.color_source || layer.color_source || null);
         st.automaton.epoch = e0;
         st.appliedSteps = 0;
         st.spanIndex = spanIndex;
@@ -665,6 +737,18 @@ function gradientEndpoints(angle, width, height) {
   const cx = width / 2, cy = height / 2;
   return [cx - sx * length / 2, cy - sy * length / 2,
           cx + sx * length / 2, cy + sy * length / 2];
+}
+
+// [vorher, nachher, u] - Hintergrund je Zeit (Profilfeld background_keys,
+// Spiegel von canvasFx.background_at); nachher null = nur vorher.
+function backgroundAt(base, keys, t) {
+  let i = -1;
+  (keys || []).forEach((k, j) => { if (k.t <= t) i = j; });
+  if (i < 0) return [base, null, 0];
+  const prev = i === 0 ? base : keys[i - 1].background;
+  const fade = Number(keys[i].fade ?? 2.0);
+  const u = fade <= 0 ? 1 : Math.min(1, Math.max(0, (t - keys[i].t) / fade));
+  return [prev, keys[i].background, u];
 }
 
 // --- Logo-Overlay (Spiegel von canvasFx.loudness_at / overlay_state) ---

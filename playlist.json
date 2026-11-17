@@ -8,7 +8,8 @@
     {
       "slug": "sisyphos-2019",
       "title": "Rhizomatique live @ Sisyphos 10. März 2019",
-      "url": "https://soundcloud.com/rhizomatique/sisyphos-2019"
+      "url": "https://soundcloud.com/rhizomatique/sisyphos-2019",
+      "fassung": "fassung/sisyphos-2019/index.json"
     },
     {
       "slug": "ring-them-bells-tech",
@@ -938,12 +939,14 @@
           25,
           56
         ]
-      ]
+      ],
+      "fassung": "fassung/ring-them-bells.json"
     },
     {
       "slug": "belly-snippet-production",
       "title": "Belly (Snippet)",
-      "url": "https://soundcloud.com/rhizomatique/belly-snippet-production"
+      "url": "https://soundcloud.com/rhizomatique/belly-snippet-production",
+      "fassung": "fassung/belly.json"
     },
     {
       "slug": "hallensport-rehearsal",
@@ -4709,7 +4712,8 @@
           25,
           56
         ]
-      ]
+      ],
+      "fassung": "fassung/hallensport.json"
     },
     {
       "slug": "laid-back-rehearsal",
@@ -8036,7 +8040,8 @@
           25,
           56
         ]
-      ]
+      ],
+      "fassung": "fassung/bounce-that.json"
     },
     {
       "slug": "only-lovers-left-alive-naisness-excess-statt-prozess",
@@ -9322,12 +9327,14 @@
           25,
           56
         ]
-      ]
+      ],
+      "fassung": "fassung/only-lovers.json"
     },
     {
       "slug": "wasteland",
       "title": "Wasteland",
-      "url": "https://soundcloud.com/rhizomatique/wasteland"
+      "url": "https://soundcloud.com/rhizomatique/wasteland",
+      "fassung": "fassung/wasteland.json"
     },
     {
       "slug": "fj4aeeysqunw",
@@ -12401,42 +12408,50 @@
           25,
           55
         ]
-      ]
+      ],
+      "fassung": "fassung/arigatou.json"
     },
     {
       "slug": "interferenz0xdgf1gf8a5",
       "title": "Interferenz",
-      "url": "https://soundcloud.com/rhizomatique/interferenz0xdgf1gf8a5"
+      "url": "https://soundcloud.com/rhizomatique/interferenz0xdgf1gf8a5",
+      "fassung": "fassung/interferenz.json"
     },
     {
       "slug": "sisyphos-live-171119",
       "title": "RHZMTQ Live @ Sisyphos, 19.11.2017",
-      "url": "https://soundcloud.com/rhizomatique/sisyphos-live-171119"
+      "url": "https://soundcloud.com/rhizomatique/sisyphos-live-171119",
+      "fassung": "fassung/sisyphos-171119/index.json"
     },
     {
       "slug": "schadensbegrenzung",
       "title": "Traum.Schaden (Sektor, Dresden)",
-      "url": "https://soundcloud.com/rhizomatique/schadensbegrenzung"
+      "url": "https://soundcloud.com/rhizomatique/schadensbegrenzung",
+      "fassung": "fassung/traumschaden/index.json"
     },
     {
       "slug": "wirgarten-snippet",
       "title": "Live Snippet @ Wirgarten Erfurt",
-      "url": "https://soundcloud.com/rhizomatique/wirgarten-snippet"
+      "url": "https://soundcloud.com/rhizomatique/wirgarten-snippet",
+      "fassung": "fassung/wirgarten.json"
     },
     {
       "slug": "rhizomatique-garbicz-festival-2016",
       "title": "Live Jam @ Garbicz-Festival 2016",
-      "url": "https://soundcloud.com/rhizomatique/rhizomatique-garbicz-festival-2016"
+      "url": "https://soundcloud.com/rhizomatique/rhizomatique-garbicz-festival-2016",
+      "fassung": "fassung/garbicz/index.json"
     },
     {
       "slug": "live-jam-mensch-meier",
       "title": "Live Snippet @ Mensch Meier",
-      "url": "https://soundcloud.com/rhizomatique/live-jam-mensch-meier"
+      "url": "https://soundcloud.com/rhizomatique/live-jam-mensch-meier",
+      "fassung": "fassung/mensch-meier/index.json"
     },
     {
       "slug": "about-blank",
       "title": "Live Snippet @ [about:blank]",
-      "url": "https://soundcloud.com/rhizomatique/about-blank"
+      "url": "https://soundcloud.com/rhizomatique/about-blank",
+      "fassung": "fassung/about-blank/index.json"
     }
   ]
 }

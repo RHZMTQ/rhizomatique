@@ -6,9 +6,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RHIZOMATIQUE</title>
 <meta name="description" content="RHIZOMATIQUE: live and improvised. Funk, jazz, house and techno from Berlin and Dresden.">
-<link rel="preconnect" href="https://w.soundcloud.com">
-<link rel="preconnect" href="https://widget.sndcdn.com">
-<link rel="preconnect" href="https://api-widget.soundcloud.com">
+<link rel="canonical" href="https://rhzmtq.de/en.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RHIZOMATIQUE">
+<meta property="og:title" content="RHIZOMATIQUE">
+<meta property="og:description" content="RHIZOMATIQUE: live and improvised. Funk, jazz, house and techno from Berlin and Dresden.">
+<meta property="og:url" content="https://rhzmtq.de/en.html">
+<meta property="og:image" content="https://rhzmtq.de/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RHIZOMATIQUE">
+<meta name="twitter:description" content="RHIZOMATIQUE: live and improvised. Funk, jazz, house and techno from Berlin and Dresden.">
+<meta name="twitter:image" content="https://rhzmtq.de/img/og.jpg">
 <style>
   :root{
     --bg:#07080c; --fg:#eceef3; --dim:#9aa0b1; --accent:#7cf0c8; --line:rgba(255,255,255,.14);
@@ -16,7 +31,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;overflow-x:hidden}
-  @media (pointer:coarse){html{scroll-snap-type:y mandatory}}
+  @media (pointer:coarse){html{scroll-snap-type:y proximity}}
   body{background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration-color:var(--line);text-underline-offset:4px}
   a:hover{color:var(--accent);text-decoration-color:var(--accent)}
@@ -27,7 +42,8 @@
         background:radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(7,8,12,.55) 100%)}
 
   header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;
-         padding:18px var(--pad);mix-blend-mode:normal}
+         padding:18px var(--pad) 30px;mix-blend-mode:normal;
+         background:linear-gradient(rgba(7,8,12,.92) 45%,rgba(7,8,12,0))}
   header .logo{font-weight:700;letter-spacing:.18em;font-size:14px;text-decoration:none}
   nav{display:flex;gap:clamp(14px,3vw,32px);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
   nav a{text-decoration:none;color:var(--dim)}
@@ -44,9 +60,8 @@
   header.open #nav-toggle span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
 
   main{position:relative;z-index:2}
-  section{min-height:100vh;padding:120px var(--pad) 80px;display:flex;flex-direction:column;justify-content:center;max-width:1100px}
+  section{min-height:100vh;padding:120px var(--pad) 110px;display:flex;flex-direction:column;justify-content:center;max-width:1100px}
   section,footer{scroll-snap-align:start}
-  section{scroll-snap-stop:always}
   /* Lesbarkeit: weicher, leicht unscharfer Schleier hinter dem Text + Schatten */
   section{position:relative}
   section::before{content:"";position:absolute;z-index:-1;inset:6% -8% 6% -10%;pointer-events:none;
@@ -68,6 +83,11 @@
   ul.list li span:last-child{color:var(--dim);white-space:nowrap}
   ul.list a.rec{margin-left:10px;font-size:.88em;color:var(--accent);white-space:nowrap}
   ul.list li span:last-child a.rec{text-decoration:none}
+  h3{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin:0 0 12px;font-weight:600}
+  ul.list + h3{margin-top:34px}
+  footer .soc{display:flex;gap:16px}
+  footer .soc a{color:inherit}
+  figure.gruppe picture{display:block}
   ul.links{list-style:none;display:flex;flex-wrap:wrap;gap:12px 28px}
   ul.links a{font-size:19px}
 
@@ -77,7 +97,7 @@
   #rhz-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:6px;
     max-width:min(560px,calc(100vw - 24px));padding:6px 14px 6px 8px;border-radius:999px;
     background:rgba(7,8,12,.88);border:1px solid var(--line)}
-  #rhz-bar:not(.ready) button{opacity:.45}
+  #rhz-bar:not(.sc-on) #rb-seek{opacity:.35;pointer-events:none}
   #rhz-bar button{all:unset;flex:none;cursor:pointer;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--fg)}
   #rhz-bar button:hover{color:var(--accent)}
   #rhz-bar button:focus-visible{outline:2px solid var(--accent)}
@@ -92,13 +112,21 @@
   #rb-seek::after{content:"";position:absolute;left:0;top:7px;height:3px;border-radius:2px;width:var(--p);background:var(--accent)}
   #rb-seek:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
   #rhz-bar{padding-bottom:18px}
+  #rb-info{min-width:0;flex:1;display:flex;flex-direction:column;margin-left:6px}
+  #rb-info #rb-title{margin-left:0}
+  #rb-note{font-size:11px;line-height:1.3;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #rhz-bar.sc-on #rb-note{display:none}
   #rb-title{min-width:0;margin-left:6px;font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
-  footer{padding-bottom:80px}
 
-  footer{position:relative;z-index:2;padding:32px var(--pad);color:var(--dim);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-  #logo{position:fixed;left:0;top:0;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:0;will-change:transform,opacity}
+  footer{position:relative;z-index:2;padding:32px var(--pad) 96px;color:var(--dim);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  #logo{position:fixed;left:0;top:0;z-index:1;pointer-events:none;opacity:0;will-change:transform,opacity}
+  @supports (min-height:100svh){section{min-height:100svh}}   /* Mobil: sichtbare Hoehe, nicht die hinter der Browserleiste */
   @media (max-width:640px){
-    section{padding:96px var(--pad) 56px}
+    /* unten Platz fuer die feste Player-Leiste (gemessen: Oberkante 80 px ueber dem Rand) */
+    section{padding:96px var(--pad) 104px}
+    section.hero{padding-bottom:124px}
+    /* Text lief sichtbar unter dem Schriftzug durch: Header dichter */
+    header{background:linear-gradient(rgba(7,8,12,.97) 72%,rgba(7,8,12,0))}
     ul.list li{flex-direction:column;align-items:flex-start;gap:2px;padding:10px 0}
     ul.list li span:last-child{white-space:normal}
   }
@@ -131,7 +159,6 @@
   <nav id="site-nav">
     <a href="#about">About</a>
     <a href="#music">Music</a>
-    <a href="#upcoming">Upcoming</a>
     <a href="#live">Live</a>
     <a href="#contact">Contact</a>
     <a href="index.html" hreflang="de">DE</a>
@@ -150,7 +177,7 @@
     <p class="lead">RHIZOMATIQUE are n-1 people, usually four. Almost everything happens live and improvised, and every show is unique and cannot be reproduced.</p>
     <p>We have known each other since our small-town days, and two of us are brothers. Today we live in Berlin and Dresden. Music, communication, installation and progression. Bass, guitar, keys, synths, flute and vocals meet Ableton in the RHZMTQ sound cosmos and fuse into funk, jazz, house and techno.</p>
     <p>We perform like a band but work technically like a DJ: we mix everything ourselves and send out just a stereo sum.</p>
-    <figure class="gruppe"><img src="img/gruppe.jpg" alt="RHIZOMATIQUE, black-and-white group photo" loading="lazy"></figure>
+    <figure class="gruppe"><picture><source type="image/webp" srcset="img/gruppe-900.webp 900w, img/gruppe-1800.webp 1800w" sizes="(max-width:900px) 100vw, 860px"><img src="img/gruppe.jpg" alt="RHIZOMATIQUE, black-and-white group photo" width="1800" height="1175" loading="lazy" decoding="async"></picture></figure>
   </section>
 
   <section id="music" data-scene="music">
@@ -161,20 +188,16 @@
     <ul class="links">
       <li><a href="https://soundcloud.com/rhizomatique" target="_blank" rel="noopener">SoundCloud</a></li>
       <li><a href="https://www.youtube.com/channel/UCX6G1j23-KWB_-kSAsPN5Ag" target="_blank" rel="noopener">YouTube</a></li>
-      <li><a href="https://www.facebook.com/rhizomat" target="_blank" rel="noopener">Facebook</a></li>
-      <li><a href="https://www.instagram.com/rhzmtq" target="_blank" rel="noopener">Instagram</a></li>
-    </ul>
-  </section>
-
-  <section id="upcoming" data-scene="upcoming">
-    <h2>Upcoming</h2>
-    <ul class="list">
-      <li><span><a href="https://ra.co/clubs/99161" target="_blank" rel="noopener">Kater Blau, Berlin</a></span><span>7 Nov 2026</span></li>
     </ul>
   </section>
 
   <section id="live" data-scene="live">
-    <h2>Live (selection)</h2>
+    <h2>Live</h2>
+    <h3>Upcoming</h3>
+    <ul class="list">
+      <li><span><a href="https://ra.co/events/2535069" target="_blank" rel="noopener">Kater Blau, Berlin</a></span><span>7 Nov 2026</span></li>
+    </ul>
+    <h3>Past shows (selection)</h3>
     <ul class="list">
       <li><span>Sisyphos</span><span>Berlin, 2025</span></li>
       <li><span>Klangtherapie Festival</span><span>Plankenfels, 2022</span></li>
@@ -189,7 +212,7 @@
 
   <section id="contact" data-scene="contact">
     <h2>Contact</h2>
-    <p class="lead"><a href="mailto:rhizomat.berlin@gmail.com">rhizomat.berlin@gmail.com</a></p>
+    <p class="lead"><a class="mail" href="#" data-u="rhizomat.berlin" data-d="gmail.com">rhizomat.berlin&#64;gmail.com</a></p>
     <p>Booking, enquiries, tech rider on request.</p>
   </section>
 
@@ -198,6 +221,7 @@
 <footer>
   <span>© RHIZOMATIQUE</span>
   <span>Berlin · Dresden</span>
+  <span class="soc"><a href="https://www.facebook.com/rhizomat" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/rhzmtq" target="_blank" rel="noopener">Instagram</a></span>
   <span><a href="rules.html" style="color:inherit;opacity:.45;font-size:.9em" title="How the background patterns emerge">Rules</a></span>
 </footer>
 
@@ -206,12 +230,9 @@
   <button id="rb-play" type="button" aria-label="Play"><svg class="pl" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
   <button id="rb-next" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
   <div id="rb-seek" role="slider" tabindex="0" aria-label="Position in track" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-  <a id="rb-title" href="https://soundcloud.com/rhizomatique" target="_blank" rel="noopener" title="Open on SoundCloud">RHIZOMATIQUE</a>
+  <div id="rb-info"><a id="rb-title" href="https://soundcloud.com/rhizomatique" target="_blank" rel="noopener" title="Open on SoundCloud">RHIZOMATIQUE</a><small id="rb-note">Playing loads SoundCloud</small></div>
 </div>
-<iframe id="sc-frame" title="SoundCloud player: all tracks by RHIZOMATIQUE" scrolling="no" allow="autoplay; encrypted-media"
-        src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Fusers%2F184583109&amp;color=%237cf0c8&amp;auto_play=false&amp;show_artwork=true&amp;visual=false&amp;show_comments=false&amp;hide_related=true&amp;show_reposts=false"></iframe>
 
-<script src="https://w.soundcloud.com/player/api.js"></script>
 <script src="rhz.js"></script>
 </body>
 </html>

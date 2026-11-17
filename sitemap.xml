@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://rhzmtq.de/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rhzmtq.de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rhzmtq.de/en.html"/>
+  </url>
+  <url>
+    <loc>https://rhzmtq.de/en.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rhzmtq.de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rhzmtq.de/en.html"/>
+  </url>
+  <url><loc>https://rhzmtq.de/regeln.html</loc></url>
+  <url><loc>https://rhzmtq.de/rules.html</loc></url>
+</urlset>
