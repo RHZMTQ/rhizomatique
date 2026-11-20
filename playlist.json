@@ -1,18 +1,22 @@
 {
+  "start": "sisyphos-2017",
   "tracks": [
     {
       "slug": "tanztee-jam-session-sisyphos-2021-11-12",
+      "id": "tanztee",
       "title": "Tanztee (Jam Session @ Sisyphos 2021-11-12)",
       "url": "https://soundcloud.com/rhizomatique/tanztee-jam-session-sisyphos-2021-11-12"
     },
     {
       "slug": "sisyphos-2019",
+      "id": "sisyphos-2019",
       "title": "Rhizomatique live @ Sisyphos 10. März 2019",
       "url": "https://soundcloud.com/rhizomatique/sisyphos-2019",
       "fassung": "fassung/sisyphos-2019/index.json"
     },
     {
       "slug": "ring-them-bells-tech",
+      "id": "ring-them-bells",
       "title": "Ring Them Bells",
       "url": "https://soundcloud.com/rhizomatique/ring-them-bells-tech",
       "duration": 40.0,
@@ -944,12 +948,14 @@
     },
     {
       "slug": "belly-snippet-production",
+      "id": "belly",
       "title": "Belly (Snippet)",
       "url": "https://soundcloud.com/rhizomatique/belly-snippet-production",
       "fassung": "fassung/belly.json"
     },
     {
       "slug": "hallensport-rehearsal",
+      "id": "hallensport",
       "title": "Hallensport",
       "url": "https://soundcloud.com/rhizomatique/hallensport-rehearsal",
       "duration": 154.0,
@@ -4717,11 +4723,13 @@
     },
     {
       "slug": "laid-back-rehearsal",
+      "id": "opener-6b",
       "title": "Opener 6b",
       "url": "https://soundcloud.com/rhizomatique/laid-back-rehearsal"
     },
     {
       "slug": "bounce-that-rehearsal",
+      "id": "bounce-that",
       "title": "Bounce That",
       "url": "https://soundcloud.com/rhizomatique/bounce-that-rehearsal",
       "duration": 140.016,
@@ -8045,6 +8053,7 @@
     },
     {
       "slug": "only-lovers-left-alive-naisness-excess-statt-prozess",
+      "id": "only-lovers",
       "title": "Only Lovers Left Alive - Excess Statt Prozess",
       "url": "https://soundcloud.com/rhizomatique/only-lovers-left-alive-naisness-excess-statt-prozess",
       "duration": 54.0,
@@ -9332,12 +9341,14 @@
     },
     {
       "slug": "wasteland",
+      "id": "wasteland",
       "title": "Wasteland",
       "url": "https://soundcloud.com/rhizomatique/wasteland",
       "fassung": "fassung/wasteland.json"
     },
     {
       "slug": "fj4aeeysqunw",
+      "id": "arigatou",
       "title": "ありがとう",
       "url": "https://soundcloud.com/rhizomatique/fj4aeeysqunw",
       "duration": 132.963,
@@ -12413,42 +12424,49 @@
     },
     {
       "slug": "interferenz0xdgf1gf8a5",
+      "id": "interferenz",
       "title": "Interferenz",
       "url": "https://soundcloud.com/rhizomatique/interferenz0xdgf1gf8a5",
       "fassung": "fassung/interferenz.json"
     },
     {
       "slug": "sisyphos-live-171119",
+      "id": "sisyphos-2017",
       "title": "RHZMTQ Live @ Sisyphos, 19.11.2017",
       "url": "https://soundcloud.com/rhizomatique/sisyphos-live-171119",
       "fassung": "fassung/sisyphos-171119/index.json"
     },
     {
       "slug": "schadensbegrenzung",
+      "id": "traumschaden",
       "title": "Traum.Schaden (Sektor, Dresden)",
       "url": "https://soundcloud.com/rhizomatique/schadensbegrenzung",
       "fassung": "fassung/traumschaden/index.json"
     },
     {
       "slug": "wirgarten-snippet",
+      "id": "wirgarten",
       "title": "Live Snippet @ Wirgarten Erfurt",
       "url": "https://soundcloud.com/rhizomatique/wirgarten-snippet",
       "fassung": "fassung/wirgarten.json"
     },
     {
       "slug": "rhizomatique-garbicz-festival-2016",
+      "id": "garbicz",
       "title": "Live Jam @ Garbicz-Festival 2016",
       "url": "https://soundcloud.com/rhizomatique/rhizomatique-garbicz-festival-2016",
       "fassung": "fassung/garbicz/index.json"
     },
     {
       "slug": "live-jam-mensch-meier",
+      "id": "mensch-meier",
       "title": "Live Snippet @ Mensch Meier",
       "url": "https://soundcloud.com/rhizomatique/live-jam-mensch-meier",
       "fassung": "fassung/mensch-meier/index.json"
     },
     {
       "slug": "about-blank",
+      "id": "about-blank",
       "title": "Live Snippet @ [about:blank]",
       "url": "https://soundcloud.com/rhizomatique/about-blank",
       "fassung": "fassung/about-blank/index.json"
