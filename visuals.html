@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<!-- erzeugt: claude-code | 2026-12-07 | EN-Fassung von bilder.html (Erklaerseite zu den Bildern, Anlass: Video "En Voyage") -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the visuals are made: a cellular automaton listens to a live set | RHIZOMATIQUE</title>
+<meta name="description" content="The visuals for “En Voyage” (live at Kater Blau, Berlin) are not edited by hand. They grow from a hexagonal cellular automaton that follows the recording. Here is how it works.">
+<link rel="canonical" href="https://rhzmtq.de/visuals.html">
+<link rel="alternate" hreflang="de" href="https://rhzmtq.de/bilder.html">
+<link rel="alternate" hreflang="en" href="https://rhzmtq.de/visuals.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RHIZOMATIQUE">
+<meta property="og:title" content="How the visuals are made: a cellular automaton listens to a live set">
+<meta property="og:description" content="“En Voyage”, live at Kater Blau, Berlin: just under an hour of improvised music, and a hexagonal cellular automaton that grows with it.">
+<meta property="og:url" content="https://rhzmtq.de/visuals.html">
+<meta property="og:image" content="https://rhzmtq.de/img/og-voyage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cat in a boat, made of hexagons, with the title En Voyage below">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How the visuals are made: a cellular automaton listens to a live set">
+<meta name="twitter:description" content="“En Voyage”, live at Kater Blau, Berlin: just under an hour of improvised music, and a hexagonal cellular automaton that grows with it.">
+<meta name="twitter:image" content="https://rhzmtq.de/img/og-voyage.jpg">
+<style>
+  :root{ --bg:#07080c; --fg:#eceef3; --dim:#9aa0b1; --accent:#7cf0c8; --line:rgba(255,255,255,.14); }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:760px;margin:0 auto;padding:104px 20px 60px}
+  a{color:var(--accent)}
+  /* Kopfzeile wie auf der Startseite, bleibt oben stehen */
+  header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;
+         padding:18px clamp(20px,5vw,72px) 30px;background:linear-gradient(rgba(7,8,12,.92) 45%,rgba(7,8,12,0))}
+  header a{color:inherit}
+  header .logo{font-weight:700;letter-spacing:.18em;font-size:14px;text-decoration:none}
+  nav{display:flex;gap:clamp(14px,3vw,32px);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+  nav a{text-decoration:none;color:var(--dim)}
+  nav a:hover{color:var(--fg)}
+  nav a[aria-current="page"]{color:var(--fg);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:8px}
+  #nav-toggle{all:unset;display:none;cursor:pointer;width:40px;height:40px;position:relative;border-radius:50%}
+  #nav-toggle:focus-visible{outline:2px solid var(--accent)}
+  #nav-toggle span{position:absolute;left:10px;right:10px;height:2px;background:var(--fg);border-radius:1px;transition:transform .25s,opacity .2s}
+  #nav-toggle span:nth-child(1){top:14px}
+  #nav-toggle span:nth-child(2){top:19px}
+  #nav-toggle span:nth-child(3){top:24px}
+  header.open #nav-toggle span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+  header.open #nav-toggle span:nth-child(2){opacity:0}
+  header.open #nav-toggle span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+  @media (max-width:640px){
+    header{background:linear-gradient(rgba(7,8,12,.97) 72%,rgba(7,8,12,0))}
+    #nav-toggle{display:block}
+    header nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px clamp(20px,5vw,72px) 18px;font-size:16px;
+      background:rgba(7,8,12,.97);border-bottom:1px solid var(--line);
+      opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s}
+    header.open nav{opacity:1;visibility:visible;transform:none}
+    header nav a{padding:12px 0;border-bottom:1px solid var(--line)}
+    header nav a:last-child{border-bottom:0}
+  }
+  @media (max-width:400px){ header{padding-top:12px;padding-bottom:12px} }
+  h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin-bottom:.4em}
+  p.lead{color:var(--dim);max-width:60ch;margin-bottom:1.6em}
+  p,ol,ul{max-width:64ch;margin-bottom:1.1em}
+  ol,ul{padding-left:1.3em}
+  li{margin-bottom:.5em}
+  h2{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:2.6em 0 .7em;font-weight:600;scroll-margin-top:84px}
+  h3{font-size:17px;margin:1.6em 0 .3em}
+  code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dim)}
+  figure{margin:1.4em 0 1.8em}
+  figure img,figure video{display:block;width:100%;height:auto;border-radius:6px;background:#000}
+  figcaption{font-size:13px;color:var(--dim);margin-top:8px;max-width:64ch}
+  .zwei{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.4em 0 1.8em}
+  .zwei figure{margin:0}
+  @media (max-width:560px){ .zwei{grid-template-columns:1fr} }
+  .yt{margin:1.2em 0 1.8em}
+  .yt-play{all:unset;display:block;position:relative;cursor:pointer;width:100%;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000}
+  .yt-play img{display:block;width:100%;height:100%;object-fit:cover}
+  .yt-play span{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+  .yt-play svg{width:30px;height:30px;fill:#07080c;margin-left:4px}
+  .yt-play:hover span{filter:brightness(1.12)}
+  .yt-play:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .yt iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:6px;background:#000}
+  .yt-note{font-size:13px;color:var(--dim);margin:8px 0 0}
+  ol.kapitel{list-style:none;padding:0;max-width:none}
+  ol.kapitel li{display:grid;grid-template-columns:4.2em 1fr;gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--line);margin:0}
+  ol.kapitel a.t{font-variant-numeric:tabular-nums;text-decoration:none;white-space:nowrap}
+  ol.kapitel a.t:hover{text-decoration:underline}
+  ol.kapitel span{color:var(--dim);font-size:15px}
+  ol.kapitel b{color:var(--fg);font-weight:600}
+  ul.links{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:19px}
+  /* Hintergrund: der Automat mit wechselnden Regeln aus dem Atlas; der Text liegt auf einer dunklen Bahn */
+  #hg{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:0;opacity:.45;transition:opacity .5s}
+  #hg.rege{opacity:.8}
+  main,footer{position:relative;z-index:1}
+  main{background:rgba(7,8,12,.84);box-shadow:0 0 50px 36px rgba(7,8,12,.84)}
+  #hg-info{position:fixed;left:14px;bottom:12px;z-index:2;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--dim);
+    background:rgba(7,8,12,.82);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px}
+  #hg-info button{all:unset;cursor:pointer;color:var(--fg);padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+  #hg-info button:hover{color:var(--accent)}
+  #hg-info button:focus-visible{outline:2px solid var(--accent)}
+  @media (max-width:1560px){#hg-info span{display:none}#hg-info{padding:4px 6px}}
+  @media (max-width:700px){#hg-info{display:none}}
+  .formen{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:1.4em 0 1.8em}
+  .formen.vier{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:640px){ .formen,.formen.vier{grid-template-columns:1fr 1fr} }
+  .formen figure{margin:0}
+  .formen canvas{display:block;width:100%;background:#10141c;border-radius:6px}
+  .formen figcaption{font-size:13px;line-height:1.45}
+  .formen figcaption b{color:var(--fg);font-size:14px}
+  table.zahlen{border-collapse:collapse;font-size:15px;margin:0 0 1.4em;font-variant-numeric:tabular-nums}
+  table.zahlen th,table.zahlen td{padding:6px 18px 6px 0;border-bottom:1px solid var(--line);text-align:left}
+  table.zahlen th{color:var(--dim);font-weight:400;font-size:13px}
+  table.zahlen td.n,table.zahlen th.n{text-align:right}
+  footer{max-width:760px;margin:0 auto;padding:0 20px 60px;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<canvas id="hg" aria-hidden="true"></canvas>
+<div id="hg-info" data-hg="I6373:zelle,I8057:zelle,I6629:zelle" data-rose="from the logo bloom" data-text="In the background" data-aus="from one cell" data-zuf="from noise" data-regel="rule"><span></span><button type="button" data-pause="Pause" data-weiter="Resume">Pause</button></div>
+<header>
+  <a class="logo" href="en.html">RHZMTQ</a>
+  <button id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+  <nav id="site-nav">
+    <a href="en.html#about">About</a>
+    <a href="en.html#music">Music</a>
+    <a href="en.html#live">Live</a>
+    <a href="en.html#contact">Contact</a>
+    <a href="visuals.html" aria-current="page">Animation</a>
+    <a href="bilder.html" hreflang="de">DE</a>
+  </nav>
+</header>
+<main>
+  <h1>How the visuals are made</h1>
+  <p class="lead">“En Voyage” is an improvised live set, recorded on 7 November 2026 at Kater Blau in Berlin, just under an hour long. The picture is not edited by hand. It grows from a cellular automaton that follows the recording.</p>
+
+  <div class="yt" data-yt="oVMElUpxUF8">
+    <button class="yt-play" type="button" aria-label="Play video: En Voyage, live at Kater Blau"><img src="img/voyage-poster.jpg" alt="Still from the video: a cat sitting in a boat, the whole picture is made of hexagons" width="1280" height="720"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+    <p class="yt-note">Playing loads the video from YouTube. Nothing is requested from there before you click. <a href="https://www.youtube.com/watch?v=oVMElUpxUF8" target="_blank" rel="noopener">Open on YouTube</a></p>
+  </div>
+
+  <p>Four people play, and nothing is arranged in advance. Afterwards a program listens to the recording and grows a pattern to it: every cell is a hexagon, a fixed rule decides step by step which cell lives next, and the music decides when the next step comes and in which colour.</p>
+
+  <h2 id="how" data-hg="I299:zelle,I33:zelle,I2411:zelle">How it works</h2>
+
+  <h3>1. A grid of hexagons and a rule of its own</h3>
+  <p>The automaton is a relative of Conway's Game of Life, but it lives on a hexagonal grid. Every cell has six neighbours. Whether a cell is alive in the next step does not depend on how many neighbours are alive but on which ones: a rule set is a list of neighbour patterns, and a cell lives exactly when the pattern around it is on the list. A different rule set gives a different kind of growth. For “En Voyage” the grid is 42 by 88 cells.</p>
+  <figure><img src="img/voyage-automat.jpg" alt="Hexagonal pattern in orange and blue that has grown outwards from the centre" width="960" height="540" loading="lazy"><figcaption>The automaton alone, without a motif (12:45 in the video).</figcaption></figure>
+  <p>Which rules stay calm, run in circles or overgrow the picture is shown on the <a href="rules.html">Rules</a> page, with two examples running live in the browser.</p>
+
+  <h3>2. The recording is analysed</h3>
+  <p>A music analysis takes the recording apart: beats and tempo (around 126 beats per minute here), sections, loudness, highlights and four “voices”. The voices are frequency ranges (bass, drums, highs, lead), not cleanly separated instruments. The analysis becomes a profile, a file that defines what is seen when.</p>
+
+  <h3>3. The music clocks the automaton</h3>
+  <p>The automaton takes its steps on the beat grid. Four layers lie on top of each other, each listens to one voice and runs at its own speed: the bass moves slowly (one step every four beats), the drums go with the beat, the highs sparkle three times as fast.</p>
+
+  <h3>4. Every section has its colour world and its seed</h3>
+  <p>When the music moves into a new section, the picture moves with it: every section has two colour scales and motifs of its own. Within a section a new block starts every minute or two with a different starting pattern, the seed from which the automaton grows. The colour of a cell comes from its growth, for example from when it was born or how far it is from the centre.</p>
+
+  <h3>5. Motifs appear and dissolve again</h3>
+  <p>A motif, a sailing ship for example, is not a finished image laid over the pattern. Sometimes it is the seed from which the automaton keeps growing. Sometimes it assembles itself from the pattern and falls apart again: the program lets the motif decay under one of the automaton's rules and plays that decay first backwards, then forwards.</p>
+  <figure><video src="img/voyage-traum.mp4" poster="img/voyage-traum.jpg" width="640" height="360" muted loop playsinline autoplay preload="metadata" aria-label="Silent loop: a sailing ship assembles itself from hexagons and falls apart again"></video><figcaption>Nine seconds from the chapter “Morgenrot” (41:45), no sound: a sailing ship assembles itself and falls apart.</figcaption></figure>
+
+  <h3>6. Everything is made of the logo</h3>
+  <!-- PRUEFEN (Johannes): wie in bilder.html -->
+  <p>Every hexagon is a small tile with the line pattern of the RHIZOMATIQUE logo, in six rotations. The logo itself appears as a whole image only at the beginning and at the end; in between a small logo made of cells occasionally flies through the picture.</p>
+
+  <h2 id="en-voyage" data-hg="I6629:zelle,I5513:zelle,I8057:zelle">En Voyage</h2>
+  <p>The film tells a story: the cat goes on a dream journey and returns to its wall. The first four and a half minutes tell the whole journey once, in time with the music. After that every section of the set is a chapter with its own colours and motifs. The times take you to that point in the video on YouTube.</p>
+
+  <ol class="kapitel">
+    <li><a class="t" href="https://www.youtube.com/watch?v=oVMElUpxUF8&amp;t=0s" target="_blank" rel="noopener">0:00</a><span><b>Hafen</b> (Harbour) · The whole journey in fast forward: a few bars of every chapter to come.</span></li>
+    <li><a class="t" href="https://www.youtube.com/watch?v=oVMElUpxUF8&amp;t=275s" target="_blank" rel="noopener">4:35</a><span><b>Offene See</b> (Open sea) · A sailing ship, the cat in a boat, waves.</span></li>
+    <li><a class="t" href="https://www.youtube.com/watch?v=oVMElUpxUF8&amp;t=645s" target="_blank" rel="noopener">10:45</a><span><b>Nachtwache</b> (Night watch) · A lighthouse and cat's eyes in the dark.</span></li>
+    <li><a class="t" href="https://www.youtube.com/watch?v=oVMElUpxUF8&amp;t=960s" target="_blank" rel="noopener">16:00</a><span><b>Flaute</b> (Dead calm) · The quiet centre: a paper boat, the moon, hardly any movement.</span></li>
+    <li><a class="t" href="https://www.youtube.com/watch?v=oVMElUpxUF8&amp;t=1160s" target="_blank" rel="noopener">19:20</a><span><b>Fahrt</b> (Under way) · Waves, gulls and a very long cat.</span></li>
+    <li><a class="t" href="https://www.youtube.com/watch?v=oVMElUpxUF8&amp;t=1560s" target="_blank" rel="noopener">26:00</a><span><b>Verirrt</b> (Lost) · A compass, waves, the eyes again.</span></li>
+    <li><a class="t" href="https://www.youtube.com/watch?v=oVMElUpxUF8&amp;t=1840s" target="_blank" rel="noopener">30:40</a><span><b>Möwen</b> (Gulls) · Gulls above the ship.</span></li>
+    <li><a class="t" href="https://www.youtube.com/watch?v=oVMElUpxUF8&amp;t=2120s" target="_blank" rel="noopener">35:20</a><span><b>Wal</b> (Whale) · A whale surfaces.</span></li>
+    <li><a class="t" href="https://www.youtube.com/watch?v=oVMElUpxUF8&amp;t=2415s" target="_blank" rel="noopener">40:15</a><span><b>Morgenrot</b> (Red dawn) · The lighthouse comes back into view.</span></li>
+    <li><a class="t" href="https://www.youtube.com/watch?v=oVMElUpxUF8&amp;t=2735s" target="_blank" rel="noopener">45:35</a><span><b>Flug</b> (Flight) · The peak of the set, in fire colours.</span></li>
+    <li><a class="t" href="https://www.youtube.com/watch?v=oVMElUpxUF8&amp;t=2905s" target="_blank" rel="noopener">48:25</a><span><b>Heimkehr</b> (Homecoming) · Paws, an arched back, home on the wall again.</span></li>
+  </ol>
+
+  <div class="zwei">
+    <figure><img src="img/voyage-augen.jpg" alt="Two yellow cat's eyes made of hexagons on a dark blue background" width="960" height="540" loading="lazy"><figcaption>Nachtwache (14:10)</figcaption></figure>
+    <figure><img src="img/voyage-boot.jpg" alt="A pale paper boat on a wavy line, the rest of the picture is dark" width="960" height="540" loading="lazy"><figcaption>Flaute (16:15)</figcaption></figure>
+    <figure><img src="img/voyage-wal.jpg" alt="A green whale made of hexagons in front of a blue and violet pattern" width="960" height="540" loading="lazy"><figcaption>Wal (38:30)</figcaption></figure>
+    <figure><img src="img/voyage-leuchtturm.jpg" alt="A lighthouse whose beam crosses the picture" width="960" height="540" loading="lazy"><figcaption>Morgenrot (41:00)</figcaption></figure>
+  </div>
+
+  <h2 id="automaton" data-hg="I6373:zelle,I33:zelle">The automaton, measured</h2>
+  <p>Next to the renderer there is a second project, the atlas: it runs the automaton without music and measures which rule does what. Everything in this section runs live in your browser, including the background of this page. Here the colour of a cell is the number of its living neighbours.</p>
+
+  <h3 data-hg="I6373:zelle,I33:zelle">63 patterns, 13 families, 8191 rules</h3>
+  <p>The field is a hexagonal grid with staggered rows, closed into a ring at the edges: whatever leaves on the right comes back in on the left. Six neighbours can be alive or dead in 63 ways (not counting “all dead”). Under rotation these patterns fall into 13 families: one neighbour, two adjacent, two with a gap, two opposite, three in an arc and so on.</p>
+  <p>A rule that contains only whole families prefers no direction. From a single cell it therefore has to grow with sixfold symmetry, like a snowflake. There are 2<sup>13</sup> − 1 = 8191 of these, and the atlas has measured every one.</p>
+  <p>Exactly half of them, 4095 rules, die out from a single cell at once. The reason is simple: the neighbours of a single cell all see only the pattern “one neighbour”. If that family is missing from the rule, everything is dead after the first step.</p>
+
+  <h3 data-hg="I299:zelle,I4239:zelle,I5513:zelle,I2179:zelle">What grows from a single cell</h3>
+  <p>Every field starts with one cell in the centre and begins again after 34 generations. The numbers say how many of the 8191 rules grow this way.</p>
+  <div class="formen">
+    <figure><canvas data-regel="I6373" data-start="zelle"></canvas><figcaption><b>Crystal</b> · 405 rules<br>Grows regularly, with a pattern.</figcaption></figure>
+    <figure><canvas data-regel="I299" data-start="zelle"></canvas><figcaption><b>Snowflake</b> · 101 rules<br>Branching, with holes, fractal.</figcaption></figure>
+    <figure><canvas data-regel="I4239" data-start="zelle"></canvas><figcaption><b>Solid</b> · 412 rules<br>A full hexagon without inner structure.</figcaption></figure>
+    <figure><canvas data-regel="I33" data-start="zelle"></canvas><figcaption><b>Ring</b> · 96 rules<br>An edge travels outwards, the inside stays empty.</figcaption></figure>
+    <figure><canvas data-regel="I5513" data-start="zelle"></canvas><figcaption><b>Random generator</b> · 2208 rules<br>A single cell turns into noise.</figcaption></figure>
+    <figure><canvas data-regel="I2179" data-start="zelle"></canvas><figcaption><b>Sprawling</b> · 874 rules<br>Fills the field, half ordered, half random.</figcaption></figure>
+  </div>
+
+  <h3 data-hg="I2645:zufall,I1005:zufall,I100:zufall,I3440:zufall">Order, chaos and what lies between</h3>
+  <p>Stephen Wolfram sorted cellular automata into four classes by how they behave from a random start. The atlas classifies every rule and adds a flip test: turn over one single cell and compare the two runs. Either the disturbance stays without consequence, or it soon takes over the whole field. There is hardly anything in between.</p>
+  <div class="formen vier">
+    <figure><canvas data-regel="I3440" data-start="zufall"></canvas><figcaption><b>Class I</b> · 1449 rules<br>The field dies out or becomes uniform.</figcaption></figure>
+    <figure><canvas data-regel="I100" data-start="zufall"></canvas><figcaption><b>Class II</b> · 1927 rules<br>A cycle or a standstill.</figcaption></figure>
+    <figure><canvas data-regel="I2645" data-start="zufall"></canvas><figcaption><b>Class III</b> · 4722 rules<br>Chaotic: one flipped cell changes everything.</figcaption></figure>
+    <figure><canvas data-regel="I1005" data-start="zufall"></canvas><figcaption><b>Class IV</b> · 93 rules<br>Complex: local structures, long transients.</figcaption></figure>
+  </div>
+
+  <h3 data-hg="I33:zelle,I1005:zufall">The rules in the videos are different</h3>
+  <p>For the videos the renderer draws rules from single patterns and almost never from whole families. These rules prefer a direction and therefore grow lopsided instead of sixfold. The atlas has measured 600 of them:</p>
+  <table class="zahlen">
+    <tr><th></th><th class="n">symmetric rules (8191)</th><th class="n">rules of the videos (600)</th></tr>
+    <tr><td>Ring or wave</td><td class="n">96</td><td class="n">329</td></tr>
+    <tr><td>Glider</td><td class="n">0</td><td class="n">141</td></tr>
+    <tr><td>Crystal</td><td class="n">405</td><td class="n">81</td></tr>
+    <tr><td>ordered (class II)</td><td class="n">1927</td><td class="n">317</td></tr>
+    <tr><td>chaotic (class III)</td><td class="n">4722</td><td class="n">182</td></tr>
+  </table>
+  <p>The symmetric rules are mostly chaotic, the rules of the videos mostly ordered. Gliders, small shapes that wander across the field, exist only among the lopsided rules.</p>
+
+  <h3 data-hg="I6373:rose,I6629:rose,I299:rose">Where the logo turns up</h3>
+  <p>In the automaton the logo is a bloom of seven cells: a centre and its six neighbours. The atlas went looking for where it appears on its own. For 2922 of the 8191 symmetric rules a free-standing bloom shows up in the field at some point when you start from one single cell.</p>
+
+  <h2 id="tech" data-hg="I1005:zufall,I2179:zelle">Tech in brief</h2>
+  <ul>
+    <li>Everything is written in Python. The renderer pipes every frame raw into ffmpeg, which turns them into the video.</li>
+    <li>The film consists of 73 blocks, 1920 pixels wide, 24 frames per second. The blocks are rendered one by one and then joined.</li>
+    <li>A player in the browser reads the same profile and shows the same picture as the video export, pixel for pixel. Tests compare the two.</li>
+    <li>Around 4 frames per second per process at 1920 pixels wide, measured on three blocks on an Apple M1 Pro. That is about six times slower than real time, which is why several blocks render at once.</li>
+    <li>The colour scales come from freely available collections made for scientific graphics (Crameri, cmocean, colorcet).</li>
+    <li>The background of <a href="en.html">rhzmtq.de</a> is the same automaton, running live in the browser.</li>
+  </ul>
+
+  <h2>Listen and watch</h2>
+  <ul class="links">
+    <li><a href="https://www.youtube.com/watch?v=oVMElUpxUF8" target="_blank" rel="noopener">YouTube</a></li>
+    <li><a href="https://soundcloud.com/rhizomatique" target="_blank" rel="noopener">SoundCloud</a></li>
+    <li><a href="https://www.instagram.com/rhzmtq" target="_blank" rel="noopener">Instagram</a></li>
+  </ul>
+</main>
+<footer>Part of <a href="en.html">RHIZOMATIQUE</a>.</footer>
+
+<script>
+// Burger-Menue der Kopfzeile (wie auf der Startseite)
+(() => {
+  'use strict';
+  const head = document.querySelector('header'), toggle = document.getElementById('nav-toggle');
+  if (!head || !toggle) return;
+  const setOpen = on => { head.classList.toggle('open', on); toggle.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+  toggle.addEventListener('click', () => setOpen(!head.classList.contains('open')));
+  for (const a of head.querySelectorAll('nav a')) a.addEventListener('click', () => setOpen(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+})();
+</script>
+<script>
+// YouTube erst nach Klick: bis dahin steht nur das lokale Standbild auf der Seite.
+(() => {
+  'use strict';
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches)       // Schleife nicht von selbst abspielen
+    for (const v of document.querySelectorAll('video[autoplay]')) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
+  for (const box of document.querySelectorAll('.yt[data-yt]')) {
+    const knopf = box.querySelector('.yt-play');
+    if (!knopf) continue;
+    knopf.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(box.dataset.yt) + '?autoplay=1&rel=0';
+      f.title = knopf.getAttribute('aria-label') || 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      knopf.replaceWith(f);
+    });
+  }
+})();
+</script>
+<script>
+// Automat aus dem Atlas (rz-atlas): Hintergrund mit wechselnden Regeln und die kleinen Felder im Text.
+// Regeln und Zahlen aus daten/hexrules/atlas.json; der Rechenkern stimmt mit hexFast ueberein
+// (Population nach 90 Generationen auf 128 x 384 fuer I1, I6373, I299 nachgerechnet).
+(() => {
+  'use strict';
+  // Der Automat wie im Atlas (hexFast): Sechseckgitter mit versetzten Zeilen, Raender zum Torus
+  // geschlossen. Eine Zelle lebt, wenn das Muster ihrer sechs Nachbarn (Code 0..63) in der Regel steht.
+  // Der Zustand einer lebenden Zelle ist die Zahl ihrer Nachbarn (1..6), daraus kommt die Farbe.
+  const EVEN = [[0, 2], [-1, 1], [-1, -1], [0, -2], [0, -1], [0, 1]], ODD = [[0, 2], [0, 1], [0, -1], [0, -2], [1, -1], [1, 1]];
+  const COLS = ['#5fd4e8', '#57d69a', '#f0b648', '#f07a5e', '#b48cf2', '#f2efe4'];
+  function makeSim(n0, n1, codes) {
+    const tab = new Uint8Array(64);
+    for (const c of codes) { let b = 0; for (let i = 0; i < 6; i++) b += c >> i & 1; tab[c] = b; }
+    let a = new Uint8Array(n0 * n1), b = new Uint8Array(n0 * n1);
+    const nb = new Int32Array(n0 * n1 * 6);
+    for (let x = 0; x < n0; x++) for (let y = 0; y < n1; y++) for (let i = 0; i < 6; i++) {
+      const o = (y % 2 ? ODD : EVEN)[i];
+      nb[(x * n1 + y) * 6 + i] = ((x + o[0] + n0) % n0) * n1 + (y + o[1] + n1) % n1;
+    }
+    return {
+      n0, n1,
+      cells: () => a,
+      set(x, y) { a[((x + n0) % n0) * n1 + (y + n1) % n1] = 1; },
+      step() {
+        let pop = 0;
+        for (let k = 0, m = n0 * n1; k < m; k++) {
+          let c = 0;
+          for (let i = 0; i < 6; i++) if (a[nb[k * 6 + i]]) c |= 1 << i;
+          if ((b[k] = tab[c])) pop++;
+        }
+        [a, b] = [b, a];
+        return pop;
+      },
+    };
+  }
+  // Startzustaende: eine Zelle in der Mitte, oder Zufall (fester Zufallsgenerator, Dichte 0,3)
+  function seed(sim, start, salt) {
+    if (start !== 'zufall') { sim.set(sim.n0 >> 1, sim.n1 >> 1); return; }
+    let s = 1234 + (salt || 0);
+    const rnd = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+    for (let x = 0; x < sim.n0; x++) for (let y = 0; y < sim.n1; y++) if (rnd() < 0.3) sim.set(x, y);
+  }
+  // Zeichnet das Feld: flache Sechsecke mit Umkreisradius r, je Farbe ein Pfad.
+  function draw(ctx, sim, r, ox, oy) {
+    const dx = 3 * r, dy = Math.sqrt(3) / 2 * r, a = sim.cells(), n1 = sim.n1, q = r * 0.92, h = Math.sqrt(3) / 2 * q;
+    for (let v = 1; v <= 6; v++) {
+      ctx.beginPath();
+      for (let x = 0; x < sim.n0; x++) for (let y = 0; y < n1; y++) {
+        if (a[x * n1 + y] !== v) continue;
+        const cx = ox + x * dx + (y % 2) * dx / 2, cy = oy + y * dy;
+        ctx.moveTo(cx + q, cy); ctx.lineTo(cx + q / 2, cy + h); ctx.lineTo(cx - q / 2, cy + h);
+        ctx.lineTo(cx - q, cy); ctx.lineTo(cx - q / 2, cy - h); ctx.lineTo(cx + q / 2, cy - h); ctx.closePath();
+      }
+      ctx.fillStyle = COLS[v - 1];
+      ctx.fill();
+    }
+  }
+  const RULES = {'I6373':[1,2,4,5,8,10,11,13,15,16,17,19,20,22,25,26,30,31,32,34,37,38,39,40,41,44,47,50,51,52,55,57,59,60,61,62,63],'I299':[1,2,3,4,6,7,8,11,12,14,16,21,22,24,25,28,32,33,35,37,42,44,48,49,50,56],'I8057':[1,2,4,7,8,9,11,13,14,16,18,19,21,22,23,25,26,27,28,29,31,32,35,36,37,38,41,42,43,44,45,46,47,49,50,52,53,54,55,56,58,59,61,62,63],'I33':[1,2,4,8,11,16,22,25,32,37,44,50],'I2411':[1,2,3,4,6,7,8,11,12,13,14,16,19,21,22,24,25,26,28,31,32,33,35,37,38,41,42,44,47,48,49,50,52,55,56,59,61,62],'I6629':[1,2,4,5,8,10,11,13,15,16,17,19,20,21,22,25,26,30,31,32,34,37,38,39,40,41,42,44,47,50,51,52,55,57,59,60,61,62,63],'I5513':[1,2,4,7,8,14,15,16,21,27,28,30,32,35,39,42,45,49,51,54,56,57,60,63],'I1005':[1,2,4,5,7,8,10,11,13,14,15,16,17,19,20,21,22,23,25,26,28,29,30,32,34,35,37,38,39,40,41,42,43,44,46,49,50,51,52,53,56,57,58,60],'I4239':[1,2,3,4,5,6,7,8,10,12,14,15,16,17,20,24,28,30,32,33,34,35,39,40,48,49,51,56,57,60,63],'I2179':[1,2,3,4,6,8,12,15,16,24,30,31,32,33,39,47,48,51,55,57,59,60,61,62],'P-ruhig-11':[1],'I3440':[9,11,13,18,19,21,22,25,26,27,31,36,37,38,41,42,44,45,47,50,52,54,55,59,61,62],'I100':[5,10,11,13,17,19,20,22,25,26,34,37,38,40,41,44,50,52],'I2645':[1,2,4,5,8,9,10,13,16,17,18,19,20,23,26,29,31,32,34,36,38,40,41,43,46,47,52,53,55,58,59,61,62]};
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // ---------- kleine Felder im Text: laufen nur, solange sie zu sehen sind ----------
+  for (const cv of document.querySelectorAll('canvas[data-regel]')) {
+    const zufall = cv.dataset.start === 'zufall', n0 = zufall ? 24 : 46, n1 = zufall ? 52 : 160, T = zufall ? 40 : 34;   // 46 x 160: das Wachstum stoesst in 34 Generationen nicht an den Rand
+    cv.style.aspectRatio = (n0 * 3) + ' / ' + (n1 * Math.sqrt(3) / 2);
+    const ctx = cv.getContext('2d');
+    let sim, t = 0, timer = 0, r = 1;
+    const fit = () => {
+      const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth || 240;
+      cv.width = Math.round(w * d); cv.height = Math.round(w * d * (n1 * Math.sqrt(3) / 2) / (n0 * 3));
+      r = cv.width / (n0 * 3);
+    };
+    const paint = () => { ctx.clearRect(0, 0, cv.width, cv.height); draw(ctx, sim, r, r, r * 0.9); };
+    const reset = () => { sim = makeSim(n0, n1, RULES[cv.dataset.regel]); seed(sim, cv.dataset.start); t = 0; paint(); };
+    const tick = () => {
+      if (t >= T) { reset(); timer = setTimeout(tick, 500); return; }
+      const pop = sim.step(); t++; paint();
+      timer = setTimeout(tick, t >= T || !pop ? 1400 : 110);
+      if (!pop) t = T;
+    };
+    fit(); reset();
+    if (still) { for (let i = 0; i < T; i++) sim.step(); paint(); continue; }
+    new IntersectionObserver(es => {
+      clearTimeout(timer); timer = 0;
+      if (es[es.length - 1].isIntersecting) timer = setTimeout(tick, 300);
+    }).observe(cv);
+    addEventListener('resize', () => { fit(); paint(); });
+  }
+
+  // ---------- Hintergrund: Regeln aus dem Atlas, passend zum Abschnitt; reagiert aufs Scrollen ----------
+  // Jede Ueberschrift mit data-hg nennt die Regeln ihres Abschnitts ("Regel:Start, ..."). Beim Scrollen
+  // wandert das Feld mit (Parallaxe, nahtlos, weil das Feld ein Torus ist), rechnet zusaetzliche
+  // Generationen (eine je 36 px) und wird heller; ein neuer Abschnitt wechselt sofort die Regel.
+  const hg = document.getElementById('hg'), info = document.getElementById('hg-info');
+  if (!hg) return;
+  const NAME = {'I6373':'crystal','I299':'snowflake','I8057':'crystal','I33':'ring','I2411':'snowflake','I6629':'crystal','I5513':'random generator','I1005':'sprawling','I4239':'solid','I2179':'sprawling','P-ruhig-11':'glider','I3440':'class I','I100':'class II','I2645':'class III'};
+  const START = { zelle: info.dataset.aus, zufall: info.dataset.zuf, rose: info.dataset.rose };
+  const parse = s => s.split(',').map(v => v.trim().split(':'));
+  const heads = [...document.querySelectorAll('[data-hg]:not(#hg-info)')];
+  const ctx = hg.getContext('2d'), label = info.querySelector('span'), knopf = info.querySelector('button');
+  let sim, list = parse(info.dataset.hg), key = info.dataset.hg, li = -1, t = 0, T = 0, r = 9, dpr = 1, fieldH = 1;
+  let timer = 0, pause = false, wechsel = 0, lastY = scrollY, acc = 0, rege = 0, raf = 0;
+  const fit = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    hg.width = Math.round(innerWidth * dpr); hg.height = Math.round(innerHeight * dpr);
+    r = (innerWidth < 700 ? 7 : 9) * dpr;
+  };
+  const paint = () => {
+    const oy = -((scrollY * 0.3 * dpr) % fieldH);
+    ctx.clearRect(0, 0, hg.width, hg.height);
+    draw(ctx, sim, r, 0, oy); draw(ctx, sim, r, 0, oy + fieldH);
+  };
+  const next = () => {
+    li = (li + 1) % list.length;
+    const [id, start] = list[li];
+    const n0 = Math.ceil(hg.width / (3 * r)) + 1, n1 = 2 * Math.ceil(hg.height / (Math.sqrt(3) * r)) + 2;
+    sim = makeSim(n0, n1, RULES[id]); fieldH = n1 * Math.sqrt(3) / 2 * r;
+    const place = (x, y) => { sim.set(x, y); if (start === 'rose') for (const o of EVEN) sim.set(x + o[0], y + o[1]); };
+    if (start === 'zufall') seed(sim, start, li);
+    // breite Fenster: zwei Startpunkte links und rechts neben dem Text, sonst waechst alles hinter der Textbahn
+    else if (innerWidth > 1100) { const y = (n1 >> 2) * 2; place(Math.round(n0 * 0.13), y); place(Math.round(n0 * 0.87), y); }
+    else place(n0 >> 1, (n1 >> 2) * 2);
+    t = 0; T = start === 'zufall' ? 70 : Math.round(Math.min(n0, n1 / 4));   // bis die Front den Rand erreicht
+    label.textContent = info.dataset.text + ': ' + NAME[id] + ', ' + START[start] + ' (' + info.dataset.regel + ' ' + id + ')';
+    paint(); hg.style.opacity = '';
+  };
+  const swap = ms => {                              // ausblenden, naechste Regel, einblenden
+    if (wechsel) return;
+    clearTimeout(timer); timer = 0;
+    hg.style.opacity = '0';
+    wechsel = setTimeout(() => { wechsel = 0; next(); if (!pause && !still) timer = setTimeout(tick, 500); }, ms);
+  };
+  const advance = () => { const pop = sim.step(); t++; if (!pop) t = T; };
+  const tick = () => {
+    timer = 0;
+    if (pause || document.hidden || wechsel) return;
+    if (t >= T) return swap(1300);
+    advance(); paint();
+    timer = setTimeout(tick, t >= T ? 2500 : 170);
+  };
+  const section = () => {                           // Abschnitt, dessen Ueberschrift zuletzt die Bildmitte passiert hat
+    let k = info.dataset.hg;
+    for (const h of heads) { if (h.getBoundingClientRect().top < innerHeight * 0.5) k = h.dataset.hg; else break; }
+    return k;
+  };
+  const onScroll = () => {
+    raf = 0;
+    const k = section();
+    if (k !== key) { key = k; list = parse(k); li = -1; acc = 0; lastY = scrollY; swap(260); return; }
+    if (wechsel) { lastY = scrollY; return; }
+    acc += Math.abs(scrollY - lastY); lastY = scrollY;
+    if (!pause) for (let n = 0; acc >= 36 && n < 3 && t < T; n++) { acc -= 36; advance(); }
+    acc = Math.min(acc, 108);
+    paint();
+    hg.classList.add('rege'); clearTimeout(rege); rege = setTimeout(() => hg.classList.remove('rege'), 450);
+    if (t >= T && !pause && !timer) timer = setTimeout(tick, 1200);
+  };
+  fit(); key = section(); list = parse(key); next();
+  if (still) {                                      // ruhig: ein stehendes Bild je Abschnitt, keine Bewegung
+    const ruhe = () => { for (let i = 0; i < T * 0.6; i++) sim.step(); paint(); };
+    ruhe(); knopf.hidden = true;
+    addEventListener('scroll', () => { const k = section(); if (k !== key) { key = k; list = parse(k); li = -1; next(); ruhe(); } }, { passive: true });
+    return;
+  }
+  timer = setTimeout(tick, 800);
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(onScroll); }, { passive: true });
+  knopf.addEventListener('click', () => {
+    pause = !pause;
+    knopf.textContent = pause ? knopf.dataset.weiter : knopf.dataset.pause;
+    if (!pause && !timer && !wechsel) timer = setTimeout(tick, 100);
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !pause && !timer && !wechsel) timer = setTimeout(tick, 300); });
+  let rz = 0;
+  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { clearTimeout(timer); timer = 0; fit(); li--; next(); if (!pause) timer = setTimeout(tick, 400); }, 300); });
+})();
+</script>
+</body>
+</html>

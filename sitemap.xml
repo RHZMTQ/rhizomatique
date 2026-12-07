@@ -10,6 +10,16 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://rhzmtq.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://rhzmtq.de/en.html"/>
   </url>
+  <url>
+    <loc>https://rhzmtq.de/bilder.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rhzmtq.de/bilder.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rhzmtq.de/visuals.html"/>
+  </url>
+  <url>
+    <loc>https://rhzmtq.de/visuals.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rhzmtq.de/bilder.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rhzmtq.de/visuals.html"/>
+  </url>
   <url><loc>https://rhzmtq.de/regeln.html</loc></url>
   <url><loc>https://rhzmtq.de/rules.html</loc></url>
 </urlset>

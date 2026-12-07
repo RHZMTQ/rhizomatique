@@ -1,29 +1,32 @@
 <!DOCTYPE html>
-<!-- erzeugt: claude-code | 2026-09-21 | Entwurf, Inhalte aus dem Vault (Promotexte, Gig-Archiv, Links) -->
+<!-- erzeugt: claude-code | 2026-09-21 | Entwurf, Inhalte aus dem Ether (Promotexte, Gig-Archiv, Links) -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RHIZOMATIQUE</title>
-<meta name="description" content="RHIZOMATIQUE: live und improvisiert. Funk, Jazz, House und Techno aus Berlin und Dresden.">
+<title>RHIZOMATIQUE – live und improvisiert: Funk, Jazz, House und Techno</title>
+<meta name="description" content="RHIZOMATIQUE: live und improvisiert. Funk, Jazz, House und Techno aus Berlin und Dresden. Neu: „En Voyage“, das Live-Set aus dem Kater Blau als Video.">
 <link rel="canonical" href="https://rhzmtq.de/">
+<link rel="alternate" hreflang="de" href="https://rhzmtq.de/">
+<link rel="alternate" hreflang="en" href="https://rhzmtq.de/en.html">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RHIZOMATIQUE">
-<meta property="og:title" content="RHIZOMATIQUE">
-<meta property="og:description" content="RHIZOMATIQUE: live und improvisiert. Funk, Jazz, House und Techno aus Berlin und Dresden.">
+<meta property="og:title" content="RHIZOMATIQUE – live und improvisiert: Funk, Jazz, House und Techno">
+<meta property="og:description" content="RHIZOMATIQUE: live und improvisiert. Funk, Jazz, House und Techno aus Berlin und Dresden. Neu: „En Voyage“, das Live-Set aus dem Kater Blau als Video.">
 <meta property="og:url" content="https://rhzmtq.de/">
-<meta property="og:image" content="https://rhzmtq.de/img/og.jpg">
+<meta property="og:image" content="https://rhzmtq.de/img/og-voyage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eine Katze in einem Boot, zusammengesetzt aus Sechsecken, darunter der Schriftzug En Voyage">
 <meta property="og:locale" content="de_DE">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="RHIZOMATIQUE">
-<meta name="twitter:description" content="RHIZOMATIQUE: live und improvisiert. Funk, Jazz, House und Techno aus Berlin und Dresden.">
-<meta name="twitter:image" content="https://rhzmtq.de/img/og.jpg">
+<meta name="twitter:title" content="RHIZOMATIQUE – live und improvisiert: Funk, Jazz, House und Techno">
+<meta name="twitter:description" content="RHIZOMATIQUE: live und improvisiert. Funk, Jazz, House und Techno aus Berlin und Dresden. Neu: „En Voyage“, das Live-Set aus dem Kater Blau als Video.">
+<meta name="twitter:image" content="https://rhzmtq.de/img/og-voyage.jpg">
 <style>
   :root{
     --bg:#07080c; --fg:#eceef3; --dim:#9aa0b1; --accent:#7cf0c8; --line:rgba(255,255,255,.14);
@@ -145,6 +148,28 @@
     header nav a:last-child{border-bottom:0}
   }
   @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+  /* Hinweis auf das neue Video (Hero) und Einbettung (Musik): YouTube laedt erst nach Klick */
+  .neu{display:flex;align-items:center;gap:16px;margin-top:26px;max-width:560px;padding:10px 16px 10px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(7,8,12,.72)}
+  .neu a.bild{flex:none;display:block;line-height:0}
+  .neu img{display:block;width:128px;height:72px;object-fit:cover;border-radius:4px}
+  .neu div{min-width:0;font-size:14px;line-height:1.45}
+  .neu small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+  .neu strong{display:block;font-size:16px}
+  .neu span{display:block;color:var(--dim)}
+  .neu p{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:2px 18px}
+  .neu p a{color:var(--accent)}
+  @media (max-width:640px){.neu{gap:12px;padding:8px 12px 8px 8px}.neu img{width:96px;height:54px}.neu span{display:none}}
+  .yt{max-width:640px;margin:6px 0 28px}
+  .yt-play{all:unset;display:block;position:relative;cursor:pointer;width:100%;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000}
+  .yt-play img{display:block;width:100%;height:100%;object-fit:cover}
+  .yt-play span{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+  .yt-play svg{width:28px;height:28px;fill:#07080c;margin-left:4px}
+  .yt-play:hover span{filter:brightness(1.12)}
+  .yt-play:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .yt iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:6px;background:#000}
+  .yt h3{margin:0 0 10px;color:var(--fg)}
+  .yt-note{font-size:13px;color:var(--dim);margin:8px 0 0;max-width:none}
+  @media (max-height:760px){.yt{max-width:520px}}
 </style>
 </head>
 <body>
@@ -161,6 +186,7 @@
     <a href="#musik">Musik</a>
     <a href="#live">Live</a>
     <a href="#kontakt">Kontakt</a>
+    <a href="bilder.html">Animation</a>
     <a href="en.html" hreflang="en">EN</a>
   </nav>
 </header>
@@ -170,6 +196,11 @@
   <section class="hero" data-scene="hero">
     <h1>RHIZOMATIQUE</h1>
     <p class="tag">Live und improvisiert. Funk, Jazz, House und Techno.</p>
+    <aside class="neu">
+      <a class="bild" href="#musik" tabindex="-1" aria-hidden="true"><img src="img/voyage-poster-640.jpg" alt="Standbild: eine Katze in einem Boot aus Sechsecken" width="640" height="360"></a>
+      <div><small>Neues Video</small><strong>En Voyage – live im Kater Blau, Berlin, 07.11.2026</strong><span>Knapp eine Stunde improvisiertes Live-Set. Das Bild wächst aus einem zellulären Automaten.</span>
+      <p><a href="#musik">Video ansehen</a><a href="bilder.html">Wie die Bilder entstehen</a></p></div>
+    </aside>
   </section>
 
   <section id="about" data-scene="about">
@@ -184,7 +215,11 @@
     <h2>Musik</h2>
     <p class="lead">Mixtape 001, Live-Sets und Videos.</p>
 
-
+    <div class="yt" data-yt="oVMElUpxUF8">
+      <h3>En Voyage – live im Kater Blau, Berlin, 07.11.2026</h3>
+      <button class="yt-play" type="button" aria-label="Video abspielen: En Voyage, live im Kater Blau"><img src="img/voyage-poster.jpg" alt="Standbild: eine Katze in einem Boot aus Sechsecken" width="1280" height="720" loading="lazy" decoding="async"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+      <p class="yt-note">Abspielen lädt das Video von YouTube. <a href="https://www.youtube.com/watch?v=oVMElUpxUF8" target="_blank" rel="noopener">Auf YouTube öffnen</a> · <a href="bilder.html#en-voyage">Kapitel und wie die Bilder entstehen</a></p>
+    </div>
     <ul class="links">
       <li><a href="https://soundcloud.com/rhizomatique" target="_blank" rel="noopener">SoundCloud</a></li>
       <li><a href="https://www.youtube.com/channel/UCX6G1j23-KWB_-kSAsPN5Ag" target="_blank" rel="noopener">YouTube</a></li>
@@ -193,12 +228,9 @@
 
   <section id="live" data-scene="live">
     <h2>Live</h2>
-    <h3>Demnächst</h3>
-    <ul class="list">
-      <li><span><a href="https://ra.co/events/2535069" target="_blank" rel="noopener">Kater Blau, Berlin</a></span><span>7.11.2026</span></li>
-    </ul>
     <h3>Vergangene Auftritte (Auswahl)</h3>
     <ul class="list">
+      <li><span><a href="https://ra.co/events/2535069" target="_blank" rel="noopener">Kater Blau</a></span><span>Berlin, 2026 <a class="rec" href="#musik">▶ Video</a></span></li>
       <li><span>Sisyphos</span><span>Berlin, 2025</span></li>
       <li><span>Klangtherapie Festival</span><span>Plankenfels, 2022</span></li>
       <li><span>Sektor Evolution</span><span>Dresden, 2022 <a class="rec" href="https://soundcloud.com/rhizomatique/schadensbegrenzung" target="_blank" rel="noopener">▶ Aufnahme</a></span></li>
@@ -234,5 +266,24 @@
 </div>
 
 <script src="rhz.js"></script>
+<script>
+// YouTube erst nach Klick: bis dahin steht nur das lokale Standbild auf der Seite.
+(() => {
+  'use strict';
+  for (const box of document.querySelectorAll('.yt[data-yt]')) {
+    const knopf = box.querySelector('.yt-play');
+    if (!knopf) continue;
+    knopf.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(box.dataset.yt) + '?autoplay=1&rel=0';
+      f.title = knopf.getAttribute('aria-label') || 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      knopf.replaceWith(f);
+    });
+  }
+})();
+</script>
 </body>
 </html>
